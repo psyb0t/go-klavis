@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.1, 2026-12-11
+
+- Raised the minimum Go version in `go.mod` and the development image from 1.26.11 to 1.26.12, which fixes the `net/http` vulnerabilities GO-2026-7052, GO-2026-7051 and GO-2026-7049 found by govulncheck.
+- The Go requirement in the agent skill's setup reference now says 1.26.12. The client API is unchanged.
+
 ## v0.3.0, 2026-11-20
 
 - Breaking: the upstream API moved sandbox operations to `/v1/...` paths and the client was regenerated against it. Every old sandbox, local sandbox and universe method is removed from `Client`, `ClientWithResponses` and both interfaces, including `CreateSandboxSandboxServerNamePost`, `GetSandboxSandboxServerNameSandboxIdGet`, `ListSandboxesSandboxGet`, `PrepareSandboxCapacitySandboxPreparePost`, the `AcquireLocalSandbox...` and `...LocalSandbox...` methods, the `AcquireUniverse...` and `...Universes...` methods, and every per-service `InitializeSandbox...` and `DumpSandbox...` method.
